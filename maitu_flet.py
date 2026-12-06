@@ -6,10 +6,9 @@ def main(page: ft.Page):
     # --- LIGHT THEME & RESPONSIVE SETUP ---
     page.title = "Maitu AI"
     page.theme_mode = ft.ThemeMode.LIGHT
-    page.bgcolor = "#F4F7FB" # Very light blue/gray background
-    page.padding = 0 # Remove default padding to control it ourselves
+    page.bgcolor = "#F4F7FB" 
+    page.padding = 0 
     
-    # Initialize AI Engine
     engine = AIEngine()
 
     # --- CHAT AREA ---
@@ -17,28 +16,29 @@ def main(page: ft.Page):
         expand=True,
         spacing=15,
         auto_scroll=True,
-        padding=20 # Padding inside the chat area
+        padding=20 
     )
 
     def add_message(text, is_user):
-        # UI Design for User vs AI
         if is_user:
-            bg_color = "#007BFF" # Modern Blue
+            bg_color = "#007BFF" 
             text_color = "#FFFFFF"
             alignment = ft.MainAxisAlignment.END
-            border_radius = ft.border_radius.only(top_left=15, top_right=15, bottom_left=15, bottom_right=0)
-            margin = ft.margin.only(left=50, right=0)
+            # CAPITALIZED Padding and BorderRadius
+            border_radius = ft.BorderRadius(top_left=15, top_right=15, bottom_left=15, bottom_right=0)
+            margin = ft.Margin(left=50, right=0, top=0, bottom=0)
         else:
-            bg_color = "#FFFFFF" # Clean White
+            bg_color = "#FFFFFF" 
             text_color = "#333333"
             alignment = ft.MainAxisAlignment.START
-            border_radius = ft.border_radius.only(top_left=15, top_right=15, bottom_left=0, bottom_right=15)
-            margin = ft.margin.only(left=0, right=50)
+            # CAPITALIZED Padding and BorderRadius
+            border_radius = ft.BorderRadius(top_left=15, top_right=15, bottom_left=0, bottom_right=15)
+            margin = ft.Margin(left=0, right=50, top=0, bottom=0)
 
         bubble = ft.Container(
             content=ft.Text(text, color=text_color, size=16, selectable=True),
             bgcolor=bg_color,
-            border=ft.border.all(1, "#E0E0E0") if not is_user else None,
+            border=ft.Border.all(1, "#E0E0E0") if not is_user else None,
             border_radius=border_radius,
             padding=15,
             margin=margin,
@@ -69,16 +69,14 @@ def main(page: ft.Page):
         input_field.value = ""
         add_message(user_text, is_user=True)
         
-        # Add "Thinking..." indicator
         thinking = ft.Text("Maitu is thinking...", color="#888888", italic=True, size=14)
         chat_list.controls.append(ft.Row([thinking]))
         page.update()
 
-        # Run in background thread
         def get_response():
             try:
                 response = engine.send_message(user_text)
-                chat_list.controls.remove(chat_list.controls[-1]) # Remove thinking text
+                chat_list.controls.remove(chat_list.controls[-1]) 
                 add_message(response, is_user=False)
             except Exception as e:
                 chat_list.controls.remove(chat_list.controls[-1])
@@ -108,16 +106,16 @@ def main(page: ft.Page):
         content=ft.Row(
             [
                 ft.Text("MAITU AI", size=24, weight=ft.FontWeight.BOLD, color="#007BFF"),
-                ft.Icon(ft.Icons.AUTO_AWESOME, color="#FFD700") # Little sparkle
+                ft.Icon(ft.Icons.AUTO_AWESOME, color="#FFD700")
             ],
             alignment=ft.MainAxisAlignment.START
         ),
         bgcolor="#FFFFFF",
-        padding=ft.padding.symmetric(horizontal=20, vertical=15),
+        # CAPITALIZED Padding
+        padding=ft.Padding(left=20, top=15, right=20, bottom=15),
         shadow=ft.BoxShadow(blur_radius=10, color="#00000010")
     )
 
-    # Add initial message
     add_message("Hello Alae. I am online. How can I help you today?", is_user=False)
 
     # --- PUTTING IT ALL TOGETHER ---
@@ -128,7 +126,8 @@ def main(page: ft.Page):
             content=ft.Row([mic_btn, input_field, send_btn], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
             bgcolor="#FFFFFF",
             padding=10,
-            border=ft.border.only(top=1, color="#E0E0E0")
+            # CAPITALIZED Border
+            border=ft.Border(top=ft.BorderSide(1, "#E0E0E0"))
         )
     )
 
